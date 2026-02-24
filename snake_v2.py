@@ -2,7 +2,6 @@ import pygame
 import random
 import sys
 
-# Pygame'i başlat
 pygame.init()
 
 # Sabitler
@@ -14,12 +13,12 @@ assert PENCERE_GENISLIK % HUCRE_BOYUTU == 0 and PENCERE_YUKSEKLIK % HUCRE_BOYUTU
 # Renkler (R, G, B)
 SIYAH = (0, 0, 0)
 BEYAZ = (255, 255, 255)
-YESIL = (50, 200, 50)        # Daha canlı yeşil
-KOYU_YESIL = (0, 150, 0)      # Gölge efekti için
-MAVI = (0, 100, 255)          # Baş için mavi
-KIRMIZI = (255, 50, 50)       # Parlak kırmızı yem
-GOZ_RENGI = (255, 255, 255)   # Göz beyazı
-GOZ_BEBEGI = (0, 0, 0)        # Göz bebeği siyah
+YESIL = (50, 200, 50)       
+KOYU_YESIL = (0, 150, 0)      
+MAVI = (0, 100, 255)          
+KIRMIZI = (255, 50, 50)        
+GOZ_RENGI = (255, 255, 255)   
+GOZ_BEBEGI = (0, 0, 0)        
 
 # Yönler
 YUKARI = (0, -1)
@@ -29,12 +28,11 @@ SAG = (1, 0)
 
 class Yilan:
     def __init__(self):
-        # Başlangıç uzunluğu: 5 segment (kafa + 4 gövde)
+
         baslangic_uzunlugu = 5
         bas_x = PENCERE_GENISLIK // 2
         bas_y = PENCERE_YUKSEKLIK // 2
         
-        # Segmentleri oluştur: en sağdaki kafa (i=0), sola doğru gövde
         self.positions = [(bas_x - i * HUCRE_BOYUTU, bas_y) for i in range(baslangic_uzunlugu)]
         
         self.direction = SAG
@@ -59,13 +57,12 @@ class Yilan:
 
     def ciz(self, yuzey):
         for i, pos in enumerate(self.positions):
-            # Vücut segmentleri yuvarlak köşeli dikdörtgenler
+            
             if i == 0:
-                # Baş farklı renk ve gözler
+                
                 renk = MAVI
                 dikdortgen = pygame.Rect(pos[0], pos[1], HUCRE_BOYUTU, HUCRE_BOYUTU)
                 pygame.draw.rect(yuzey, renk, dikdortgen, border_radius=5)
-                # Gözler (başın üst kısmında iki küçük daire)
                 goz1_merkez = (pos[0] + HUCRE_BOYUTU//4, pos[1] + HUCRE_BOYUTU//4)
                 goz2_merkez = (pos[0] + 3*HUCRE_BOYUTU//4, pos[1] + HUCRE_BOYUTU//4)
                 pygame.draw.circle(yuzey, GOZ_RENGI, goz1_merkez, HUCRE_BOYUTU//6)
@@ -73,11 +70,10 @@ class Yilan:
                 pygame.draw.circle(yuzey, GOZ_BEBEGI, goz1_merkez, HUCRE_BOYUTU//12)
                 pygame.draw.circle(yuzey, GOZ_BEBEGI, goz2_merkez, HUCRE_BOYUTU//12)
             else:
-                # Gövde segmentleri hafif ton farkı ile
                 renk = YESIL if i % 2 == 0 else KOYU_YESIL
                 dikdortgen = pygame.Rect(pos[0], pos[1], HUCRE_BOYUTU, HUCRE_BOYUTU)
                 pygame.draw.rect(yuzey, renk, dikdortgen, border_radius=5)
-            # Kenar çizgisi (daha belirgin olması için)
+           
             pygame.draw.rect(yuzey, SIYAH, dikdortgen, 1, border_radius=5)
 
 class Yem:
@@ -169,7 +165,7 @@ def main():
                 while yem.position in yilan.positions:
                     yem.rastgele_konum()
 
-            # Çizimler (arka plan çizgileri kaldırıldı)
+           
             ekran.fill(SIYAH)
             yilan.ciz(ekran)
             yem.ciz(ekran)
