@@ -29,7 +29,7 @@ SAG = (1, 0)
 class Yilan:
     def __init__(self):
 
-        baslangic_uzunlugu = 5
+        baslangic_uzunlugu = 4
         bas_x = PENCERE_GENISLIK // 2
         bas_y = PENCERE_YUKSEKLIK // 2
         
